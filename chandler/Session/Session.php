@@ -48,15 +48,14 @@ final class Session
      */
     private function setSessionCookie(string $token): void
     {
-        setcookie(
-            "CHANDLERSESS",
-            $token,
-            time() + 60 * 60 * 24 * ((int) CHANDLER_ROOT_CONF["security"]["sessionDuration"]),
-            "/",
-            "",
-            false,
-            true
-        );
+        setcookie("CHANDLERSESS", $token, [
+            "expires"  => time() + 60 * 60 * 24 * ((int) CHANDLER_ROOT_CONF["security"]["sessionDuration"]),
+            "path"     => "/",
+            "domain"   => "",
+            "secure"   => false,
+            "httponly" => true,
+            "samesite" => "Lax",
+        ]);
     }
 
     /**
